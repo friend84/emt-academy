@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="응급구조사 아카데미 - 국가고시 학습과 응급의료 전문 지식">
+  <meta name="theme-color" content="#102d49">
+  <title>응급구조사 아카데미</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">✚</span><span>응급구조사 아카데미<small>EMT ACADEMY</small></span></a>
+  <nav><a href="#study">국가고시 학습</a><a href="#knowledge">응급의료 지식</a><a href="#resources">자료실</a></nav>
+  <div class="auth-actions"><span id="user-label" class="muted"></span><button class="btn btn-outline" id="login-open">로그인</button><button class="btn btn-primary" id="signup-open">회원가입</button><button class="btn btn-outline hidden" id="logout">로그아웃</button></div>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">LEARN · PRACTICE · SAVE LIVES</span>
+      <h1>생명을 살리는 지식,<br><em>실력으로 완성하다.</em></h1>
+      <p>응급구조사 국가고시부터 현장 응급의료 지식까지.<br>매일 한 걸음씩, 자신 있는 실력으로.</p>
+      <div class="hero-actions"><a class="btn btn-light" href="#study">학습 시작하기 <b>→</b></a><a class="btn btn-ghost" href="#knowledge">학습 콘텐츠 보기</a></div>
+      <div class="hero-note">기초 개념부터 실전 문제풀이까지 한곳에서</div>
+    </div>
+    <div class="hero-panel">
+      <div class="pulse">＋</div><div class="panel-label">TODAY'S LEARNING</div>
+      <div class="panel-title">오늘의 학습 목표</div>
+      <div class="progress-track"><span id="hero-progress"></span></div>
+      <div class="progress-meta"><span id="progress-text">0 / 1 문항</span><span id="progress-rate">0%</span></div>
+      <div class="panel-tip">꾸준한 반복이 정확한 판단을 만듭니다.</div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div><strong>01</strong><span>국가고시 핵심 학습</span></div><div><strong>02</strong><span>실전형 문제 풀이</span></div><div><strong>03</strong><span>응급의료 지식 업데이트</span></div><div><strong>04</strong><span>나의 학습 기록 관리</span></div>
+  </section>
+
+  <section class="section" id="study">
+    <div class="section-heading"><div><span class="eyebrow">EXAM PREPARATION</span><h2>국가고시 학습</h2><p>문제를 풀고, 해설을 확인하고, 취약한 개념을 복습하세요.</p></div><span class="section-icon">▤</span></div>
+    <div class="learning-layout">
+      <article class="quiz-card">
+        <div class="quiz-top"><span class="pill">오늘의 연습문제</span><span id="question-number">1 / 1</span></div>
+        <h3 id="question-title">문제 불러오는 중...</h3>
+        <div id="choices" class="choices"></div>
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+        <div class="quiz-buttons"><button id="check-answer" class="btn btn-primary">정답 확인</button><button id="next-question" class="btn btn-outline" disabled>다음 문제</button></div>
+      </article>
+      <aside class="side-card">
+        <span class="eyebrow">MY LEARNING</span><h3>나의 학습 현황</h3>
+        <div class="score-number" id="score-rate">0%</div><p class="muted">누적 정답률</p>
+        <div class="mini-stats"><div><b id="solved-count">0</b><span>풀이 문항</span></div><div><b id="correct-count">0</b><span>정답 문항</span></div></div>
+        <p class="small muted" id="save-mode">현재 기기 브라우저에 학습 기록을 저장합니다.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="knowledge">
+    <div class="section-heading"><div><span class="eyebrow">CLINICAL KNOWLEDGE</span><h2>응급의료 전문 지식</h2><p>현장 판단에 필요한 핵심 주제를 체계적으로 정리합니다.</p></div></div>
+    <div class="feature-grid">
+      <article class="feature"><div class="feature-icon">♡</div><h3>심폐소생술·심전도</h3><p>심정지 알고리즘, 리듬 판독, 소생술 핵심 개념</p><span class="coming">콘텐츠 준비 중</span></article>
+      <article class="feature"><div class="feature-icon">＋</div><h3>외상·응급처치</h3><p>외상 평가, 출혈·쇼크, 화상 및 환자 처치</p><span class="coming">콘텐츠 준비 중</span></article>
+      <article class="feature"><div class="feature-icon">⌁</div><h3>약물·전문 처치</h3><p>응급약물, 적응증, 금기 및 투여 시 주의사항</p><span class="coming">콘텐츠 준비 중</span></article>
+    </div>
+  </section>
+
+  <section class="section resource-section" id="resources">
+    <div><span class="eyebrow">STUDY LIBRARY</span><h2>학습자료실</h2><p>핵심 요약, 최신 지침, 학습용 자료를 모아 제공합니다.</p></div>
+    <div class="resource-callout"><div><b>자료실 오픈 준비 중</b><span>검증된 출처와 저작권을 확인한 자료부터 순차적으로 공개합니다.</span></div><span class="resource-symbol">↗</span></div>
+  </section>
+  <section class="disclaimer">본 사이트의 교육 콘텐츠는 학습 목적으로 제공됩니다. 실제 환자 처치 시에는 최신 공식 지침, 의료지도 및 소속 기관의 규정을 우선해야 합니다.</section>
+</main>
+<footer><div class="brand footer-brand"><span class="brand-mark">✚</span><span>응급구조사 아카데미<small>EMT ACADEMY</small></span></div><p>교육·정보·학습을 연결하는 응급의료 전문 플랫폼</p><small>© 2026 EMT Academy. All rights reserved.</small></footer>
+
+<dialog id="auth-dialog">
+  <form method="dialog" class="dialog-close"><button aria-label="닫기">×</button></form>
+  <div class="modal-head"><span class="eyebrow">MEMBER ACCESS</span><h2 id="auth-title">로그인</h2><p id="auth-desc">학습 기록을 이어서 관리하세요.</p></div>
+  <form id="auth-form">
+    <label>이메일<input type="email" id="email" autocomplete="email" required placeholder="name@example.com"></label>
+    <label>비밀번호<input type="password" id="password" minlength="8" autocomplete="current-password" required placeholder="8자 이상"></label>
+    <p id="auth-message" class="form-message"></p>
+    <button class="btn btn-primary full" id="auth-submit" type="submit">로그인</button>
+  </form>
+  <p class="switch-auth"><span id="switch-text">아직 회원이 아니신가요?</span> <button id="switch-mode" type="button">회원가입</button></p>
+</dialog>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
